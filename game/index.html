@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubble Yard — a build-and-break physics sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #2b2d42;
+    color: #f2e6c9;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  header {
+    width: 1280px;
+    max-width: 100%;
+    padding: 10px 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  header h1 { font-size: 20px; margin: 0; color: #ffd23f; }
+  header p { font-size: 13px; margin: 0; color: #c9c9c9; }
+  #stage {
+    width: 1280px;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 6px;
+  }
+  #yard {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #8ecae6;
+    cursor: crosshair;
+    border: 3px solid #ffd23f;
+    border-radius: 6px;
+  }
+  #hud {
+    width: 1280px;
+    max-width: 100%;
+    padding: 8px 4px;
+    font-size: 14px;
+    color: #cdeffb;
+    min-height: 22px;
+  }
+  #help {
+    width: 1280px;
+    max-width: 100%;
+    padding: 0 4px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c9c9c9;
+  }
+  #help b { color: #ffd23f; }
+  kbd {
+    background: #4a4e69;
+    border: 1px solid #8d99ae;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: inherit;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>RUBBLE YARD</h1>
+  <p>an original build-and-break physics sandbox · plays fully offline</p>
+</header>
+<div id="stage">
+  <canvas id="yard" width="1280" height="720"></canvas>
+</div>
+<div id="hud" aria-live="polite"></div>
+<div id="help">
+  <b>How to play:</b> pick a tool from the toolbar at the bottom of the yard (or press
+  <kbd>1</kbd>–<kbd>7</kbd>), then click in the yard to place beams, planks, balls, wheels,
+  ropes, crates — and the golden orb. Drag to aim a beam or plank. Press <kbd>B</kbd> and click
+  to detonate a bomb, <kbd>E</kbd> to erase a part. <b>Goal:</b> land the golden orb in the
+  red TARGET basket for +100, and knock crates off their platforms for +25 each.
+  <kbd>P</kbd> or <kbd>Space</kbd> pauses, <kbd>C</kbd> clears the yard, <kbd>R</kbd> resets it,
+  <kbd>W</kbd> cycles the wind, <kbd>G</kbd> cycles gravity (Moon / Earth / Jupiter),
+  <kbd>M</kbd> mutes the sound. Everything you build obeys gravity, wind and collisions —
+  towers wobble, carts roll, ropes swing, and bombs break links apart.
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
